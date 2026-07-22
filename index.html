@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sentinel — CRM &amp; Incident Report Platform (Prototype)</title>
+<meta name="description" content="Prototype demo: client CRM and guard-facing incident reporting platform for security services.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="proto-banner">
+  PROTOTYPE DEMO — illustrative UI only, not connected to live company data or real client records
+</div>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">◆</span>
+      <div class="brand-text">
+        <span class="brand-name">Sentinel</span>
+        <span class="brand-sub">Client CRM &amp; Incident Reporting</span>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-view="crm">Client CRM</button>
+      <button class="tab" data-view="irp">Incident Reports</button>
+    </nav>
+    <div class="role-switch">
+      <span id="roleLabel">Office View</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===================== CRM VIEW ===================== -->
+  <section id="view-crm" class="view active">
+
+    <div class="view-head">
+      <div>
+        <p class="eyebrow">Client CRM</p>
+        <h1>Client Accounts</h1>
+        <p class="sub">Manage security services clients, sites and contract status.</p>
+      </div>
+      <button class="btn btn-primary" id="btnNewClient">+ New Client</button>
+    </div>
+
+    <div class="stat-row" id="crmStats"></div>
+
+    <div class="panel">
+      <div class="panel-controls">
+        <input type="text" id="clientSearch" placeholder="Search clients or sites…" class="input" />
+        <select id="clientStatusFilter" class="input select">
+          <option value="">All statuses</option>
+          <option value="Active">Active</option>
+          <option value="Pending">Pending</option>
+          <option value="On Hold">On Hold</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table class="table" id="clientTable">
+          <thead>
+            <tr>
+              <th>Client</th>
+              <th>Site</th>
+              <th>Contact</th>
+              <th>Contract</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="clientTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== IRP VIEW ===================== -->
+  <section id="view-irp" class="view">
+
+    <div class="view-head">
+      <div>
+        <p class="eyebrow">Incident Report Platform</p>
+        <h1>Field Incident Reports</h1>
+        <p class="sub">Guard-submitted incident logs across all client sites.</p>
+      </div>
+      <button class="btn btn-alert" id="btnNewIncident">+ Log Incident</button>
+    </div>
+
+    <div class="stat-row" id="irpStats"></div>
+
+    <div class="panel">
+      <div class="panel-controls">
+        <input type="text" id="incidentSearch" placeholder="Search by site or keyword…" class="input" />
+        <select id="incidentSeverityFilter" class="input select">
+          <option value="">All severities</option>
+          <option value="Low">Low</option>
+          <option value="Medium">Medium</option>
+          <option value="High">High</option>
+          <option value="Critical">Critical</option>
+        </select>
+      </div>
+      <div class="incident-list" id="incidentList"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== NEW CLIENT MODAL ===================== -->
+<div class="modal-backdrop" id="clientModalBackdrop">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>New Client</h2>
+      <button class="modal-close" data-close="clientModalBackdrop">&times;</button>
+    </div>
+    <form id="clientForm" class="modal-form">
+      <label>Client / Company Name<input required type="text" name="name" class="input" /></label>
+      <label>Site Address<input required type="text" name="site" class="input" /></label>
+      <label>Contact Person<input required type="text" name="contact" class="input" /></label>
+      <label>Contact Phone<input type="text" name="phone" class="input" /></label>
+      <label>Contract Type
+        <select name="contract" class="input select">
+          <option>Static Guarding</option>
+          <option>Patrol</option>
+          <option>Special Operations</option>
+          <option>Consulting</option>
+        </select>
+      </label>
+      <label>Status
+        <select name="status" class="input select">
+          <option>Active</option>
+          <option>Pending</option>
+          <option>On Hold</option>
+        </select>
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close="clientModalBackdrop">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Client</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ===================== NEW INCIDENT MODAL ===================== -->
+<div class="modal-backdrop" id="incidentModalBackdrop">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>Log Incident</h2>
+      <button class="modal-close" data-close="incidentModalBackdrop">&times;</button>
+    </div>
+    <form id="incidentForm" class="modal-form">
+      <label>Site / Client
+        <select name="site" id="incidentSiteSelect" class="input select"></select>
+      </label>
+      <label>Incident Type
+        <select name="type" class="input select">
+          <option>Unauthorised Access</option>
+          <option>Suspicious Activity</option>
+          <option>Equipment Fault</option>
+          <option>Medical</option>
+          <option>Theft / Loss</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <label>Severity
+        <select name="severity" class="input select">
+          <option>Low</option>
+          <option>Medium</option>
+          <option>High</option>
+          <option>Critical</option>
+        </select>
+      </label>
+      <label>Guard Name<input required type="text" name="guard" class="input" placeholder="Your name" /></label>
+      <label>Description
+        <textarea required name="description" class="input" rows="4" placeholder="What happened, where, and when…"></textarea>
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close="incidentModalBackdrop">Cancel</button>
+        <button type="submit" class="btn btn-alert">Submit Report</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ===================== INCIDENT DETAIL MODAL ===================== -->
+<div class="modal-backdrop" id="detailModalBackdrop">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>Incident Detail</h2>
+      <button class="modal-close" data-close="detailModalBackdrop">&times;</button>
+    </div>
+    <div id="incidentDetailBody" class="detail-body"></div>
+  </div>
+</div>
+
+<footer class="wrap">
+  <p>Sentinel — prototype interface built to illustrate a client CRM and guard-facing incident reporting
+     workflow for security services companies. Not a live production system.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
